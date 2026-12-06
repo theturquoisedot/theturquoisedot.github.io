@@ -1,6 +1,6 @@
 # The Turquoise Dot website
 
-Website of **The Turquoise Dot**, Singapore's Turkish and Turkic tech and research community.
+Website of **The Turquoise Dot**, a Singapore-based community connecting Türkiye and Singapore through deep tech and research.
 Live at: https://turquoisedot.org/ (GitHub Pages; theturquoisedot.github.io redirects here).
 
 ## How this site works
@@ -33,7 +33,7 @@ a7f3c92e...txt                              IndexNow key file, must stay at the 
 
 ## Common edits (for future officers)
 
-- **Announce the next event:** in `index.html`, edit the `ANNOUNCEMENT BAR` block and the `SPOTLIGHT` block (text, speakers, Luma link) and set both `data-until` values to the event's end time, e.g. `2026-12-10T20:30:00+08:00`. Both blocks hide themselves automatically after that moment, so the site never shows a stale "next event".
+- **Announce the next event:** in `index.html`, add an announcement above the nav using `class="annc"` and a spotlight below the hero using `class="spotlight"`. Include the confirmed event details and Luma link, and set both `data-until` values to the end time, e.g. `2026-12-10T20:30:00+08:00`. Both blocks hide themselves automatically after that moment, so the site never shows a stale "next event".
 - **Add an event:** copy an existing folder under `events/` (for example `events/2026-05-cybersecurity-and-ai/`) to `events/YYYY-MM-slug/`, edit its `index.html` (title, dates, venue, speakers, programme, recap, the JSON-LD block near the top), then add a card to `index.html` (the `EVENT CARDS` block) and to `events/index.html`, and add the URL to `sitemap.xml`. On an upcoming event's card, keep `data-until` and `data-past="chip"` so its red "next" chip and "Register" link switch to "Recap" automatically after the date.
 - **Add photos to an event page:** export 6 to 10 photos as WebP, each under 300 KB, into `assets/events/YYYY-MM-slug/`, then add a `GALLERY` section following the pattern in `events/2025-12-kickoff/index.html`. Prefer stage and crowd shots; ask before publishing close-ups of identifiable attendees.
 - **Add a short video to an event page:** encode it as MP4 (H.264, under about 3 MB, `-movflags +faststart`) with a poster JPG, put both in `assets/events/YYYY-MM-slug/`, and copy the `WATCH` section from `events/2026-05-cybersecurity-and-ai/index.html`. No YouTube embed is needed for clips this short.
@@ -41,11 +41,11 @@ a7f3c92e...txt                              IndexNow key file, must stay at the 
 - **Latest posts:** the `LATEST POSTS` section in `index.html` has two parts. The newest LinkedIn post goes in as an official embed: open the post on LinkedIn, choose "Embed this post", and paste the `<iframe>` inside the `li-embed` div. The cards below come from `assets/posts.js`: add the newest at the top, remove the oldest, keep 3 to 6. The section hides itself while both are empty.
 - **After each event:** add the event to `llms.txt` (one line), add the new page to `sitemap.xml`, and add the photo-removal note under the gallery (copy it from an existing event page).
 - **Update the numbers:** the landing page carries one sentence of facts (the `FACTS LINE` block in `index.html`); the sponsors page has the `reach` row. Edit both after each event.
-- **Hero photo:** the landing page opens on a photograph from the latest event (`hero-art` in `index.html`, with its mono caption). Swap it each quarter: 1200 by 900 WebP under 150 KB, a wide shot of the room rather than a close-up.
+- **Hero photo:** the landing page opens on a photograph from the latest event (`hero-art` in `index.html`, with its mono caption). Swap it after each meetup: 1200 by 900 WebP under 150 KB, a wide shot of the room rather than a close-up.
 - **Change the contact email:** search for `turquoisedotsg@gmail.com` across all pages (it appears in the JSON-LD too). Prefer a role address on the domain (for example `hello@turquoisedot.org` forwarding to the community inbox) once email forwarding is set up.
 - **Team:** edit the `TEAM CARDS` block in `index.html`. Professional role line and LinkedIn only; no personal emails.
 - **Analytics:** create a free GoatCounter site under the community Google account and put its code in `TD_GOATCOUNTER_CODE` at the top of `assets/site.js`. Leave it empty to disable.
-- **Between events:** the landing page carries a `BETWEEN DEEP DIVES` block below the spotlight. It is hidden in the markup and reveals itself automatically once the spotlight's moment passes, so the page is never left without something forward-looking. When you announce a new event, set its `data-after` to the same timestamp as the two `data-until` values above it. The standing wording inside it needs no editing.
+- **Between events:** the landing page carries a `BETWEEN DEEP DIVES` block below the spotlight. Keep it visible when no event is announced. When you add a new event spotlight, add `hidden` and set `data-after` to the same timestamp as the announcement and spotlight.
 - **The FAQ page:** `faq/index.html` carries the same questions twice, once as visible text and once as `FAQPage` structured data in the head. **If you edit one, edit the other in the same commit.** Search engines treat a mismatch as a reason to ignore the markup entirely.
 - **The Turkish page:** `tr/index.html` is a summary, not a full translation, and the English pages stay the source of truth. When an event, a team member or a link changes, update it in the same commit. The `hreflang` tags pairing `/` with `/tr/` live in the head of both pages; keep them in sync.
 - **The feed:** after each event add an `<entry>` at the top of `feed.xml`, update the feed-level `<updated>`, and keep the six most recent. An entry's `<id>` must never change once published.
@@ -74,9 +74,9 @@ The mechanics are in place; the accounts are the part that needs a person.
 
 ## Conventions
 
-- Use **Türkiye** (never "Turkey") and **"Turkish and Turkic"** when describing the community's scope. Proper names of other organisations stay as they are.
+- Describe The Turquoise Dot as a **Singapore-based community connecting Türkiye and Singapore**. Preserve the proper names of partner organisations.
 - Formal style: "Ambassador of Türkiye to Singapore", "Embassy of Türkiye in Singapore".
-- Hero tagline is the formal one: *Singapore's Turkish and Turkic tech and research community*.
+- Use the same community description in the homepage, translated summary, metadata, feed and `llms.txt`.
 - Event titles use "and", not "+". Speakers get their full titles. No em dashes anywhere in site copy.
 - Logos of partner organisations appear only with their written permission; names in text are fine.
 
